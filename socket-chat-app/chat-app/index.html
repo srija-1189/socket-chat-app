@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Socket.IO Chat App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+  <div class="w-full max-w-md bg-white rounded-xl shadow-lg p-6">
+    <h2 class="text-2xl font-bold text-center mb-4">💬 Chat App</h2>
+    <input id="username" class="border w-full p-2 mb-2 rounded" placeholder="Enter your name">
+    <input id="message" class="border w-full p-2 mb-2 rounded" placeholder="Enter your message">
+    <button id="send" class="bg-blue-500 text-white w-full py-2 rounded hover:bg-blue-600">Send</button>
+    <ul id="messages" class="mt-4 space-y-2"></ul>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io('http://localhost:5000');
+
+    const usernameInput = document.getElementById('username');
+    const messageInput = document.getElementById('message');
+    const sendBtn = document.getElementById('send');
+    const messagesList = document.getElementById('messages');
+
+    sendBtn.addEventListener('click', () => {
+      const username = usernameInput.value.trim();
+      const message = messageInput.value.trim();
+
+      if (!username || !message) return;
+
+      socket.emit('send name', username);
+      socket.emit('send message', `${username}: ${message}`);
+      messageInput.value = '';
+    });
+
+    socket.on('send message', (chat) => {
+      const li = document.createElement('li');
+      li.textContent = chat;
+      li.classList.add('bg-gray-200', 'p-2', 'rounded');
+      messagesList.appendChild(li);
+    });
+  </script>
+</body>
+</html>
