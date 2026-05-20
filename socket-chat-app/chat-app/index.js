@@ -39,6 +39,9 @@ const app = express();
 
 const { Server } = require('socket.io');
 const http = require('http');
+const path = require('path');
+
+app.use(express.static(__dirname));
 
 const server = http.createServer(app);
 
@@ -48,7 +51,7 @@ const port = process.env.PORT || 5000;
 
 // Serve HTML file
 app.get('/', (req, res) => {
-  res.sendFile(__dirname + '/index.html');
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 // Socket connection
